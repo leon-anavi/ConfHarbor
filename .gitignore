@@ -1,4 +1,5 @@
 /node_modules/
+/dist/
 /public_html/build/
 /public_html/site-assets/
 /public_html/index.html
