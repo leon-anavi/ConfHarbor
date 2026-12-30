@@ -1,12 +1,14 @@
 <?php
 
 use App\Http\Controllers\Auth;
+use App\Http\Controllers\Cfp;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->to('cfp'));
 
 Route::prefix('cfp')->group(function () {
-    Route::get('/', fn () => redirect()->to('cfp/login'))->name('cfp.home');
+    Route::get('/', [Cfp\ProposalController::class, 'home'])->name('cfp.home');
+    Route::post('locale', [Cfp\ProfileController::class, 'locale']);
 
     Route::middleware('guest')->group(function () {
         Route::get('login', [Auth\AuthController::class, 'loginForm'])->name('login');
@@ -29,5 +31,22 @@ Route::prefix('cfp')->group(function () {
         Route::get('verify-email', [Auth\AuthController::class, 'verifyNotice'])->name('verification.notice');
         Route::post('verify-email', [Auth\AuthController::class, 'resendVerification'])->middleware('throttle:3,1');
         Route::get('verify-email/{id}/{hash}', [Auth\AuthController::class, 'verify'])->middleware('signed')->name('verification.verify');
+
+        Route::get('profile', [Cfp\ProfileController::class, 'edit']);
+        Route::put('profile', [Cfp\ProfileController::class, 'update']);
+
+        Route::get('proposals', [Cfp\ProposalController::class, 'index'])->name('cfp.proposals');
+        Route::get('events/{event}/submit', [Cfp\ProposalController::class, 'create']);
+        Route::post('events/{event}/submit', [Cfp\ProposalController::class, 'store'])->middleware('throttle:20,1');
+        Route::get('proposals/{proposal}', [Cfp\ProposalController::class, 'edit']);
+        Route::put('proposals/{proposal}', [Cfp\ProposalController::class, 'update']);
+        Route::put('proposals/{proposal}/links', [Cfp\ProposalController::class, 'links']);
+        Route::delete('proposals/{proposal}', [Cfp\ProposalController::class, 'destroy']);
+        Route::post('proposals/{proposal}/withdraw', [Cfp\ProposalController::class, 'withdraw']);
+        Route::post('proposals/{proposal}/speakers', [Cfp\ProposalController::class, 'addSpeaker'])->middleware('throttle:10,1');
+        Route::delete('proposals/{proposal}/speakers/{user}', [Cfp\ProposalController::class, 'removeSpeaker']);
+        Route::post('proposals/{proposal}/slides', [Cfp\SlidesController::class, 'store']);
+        Route::get('proposals/{proposal}/slides', [Cfp\SlidesController::class, 'show']);
+        Route::delete('proposals/{proposal}/slides', [Cfp\SlidesController::class, 'destroy']);
     });
 });
