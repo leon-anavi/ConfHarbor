@@ -1,0 +1,40 @@
+# AI-Generated: Uses OpenCode (Claude)
+[project]
+site_name = "ConfHarbor"
+site_description = "Open source conference management for shared hosting"
+site_url = "https://leon-anavi.github.io/ConfHarbor/"
+repo_url = "https://github.com/leon-anavi/ConfHarbor"
+repo_name = "leon-anavi/ConfHarbor"
+nav = [
+  { "Overview" = "index.md" },
+  { "Installation" = "installation.md" },
+  { "Configuration" = "configuration.md" },
+  { "Usage" = "usage.md" },
+  { "Translations" = "translations.md" },
+  { "Public API" = "api.md" },
+  { "Development" = "development.md" },
+]
+
+[project.theme]
+language = "en"
+features = ["content.code.copy", "navigation.footer", "navigation.top", "search.highlight"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+tables = {}
+toc.permalink = true
+pymdownx.superfences = {}
+pymdownx.highlight = {}

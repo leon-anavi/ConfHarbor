@@ -2,7 +2,7 @@ export UID := $(shell id -u)
 export GID := $(shell id -g)
 COMPOSE = docker compose
 
-.PHONY: setup up down build test admin release
+.PHONY: setup up down build test admin release docs
 
 setup:
 	$(COMPOSE) build app
@@ -29,3 +29,7 @@ admin:
 
 release:
 	./scripts/release.sh
+
+# Preview the documentation at http://localhost:8000
+docs:
+	$(COMPOSE) run --rm --build --service-ports docs

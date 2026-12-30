@@ -53,6 +53,16 @@ services:
     image: axllent/mailpit
     ports: ["127.0.0.1:${MAIL_UI_PORT:-8025}:8025"]
 
+  docs:
+    build: { context: ., dockerfile: docker/docs.Dockerfile }
+    image: confharbor-docs
+    user: "${UID:-1000}:${GID:-1000}"
+    profiles: [tools]
+    command: zensical serve -a 0.0.0.0:8000
+    environment: { HOME: /tmp }
+    ports: ["127.0.0.1:${DOCS_PORT:-8000}:8000"]
+    volumes: ["./:/work"]
+
   node:
     image: node:22
     user: "${UID:-1000}:${GID:-1000}"
