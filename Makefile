@@ -2,7 +2,7 @@ export UID := $(shell id -u)
 export GID := $(shell id -g)
 COMPOSE = docker compose
 
-.PHONY: setup up down build admin release
+.PHONY: setup up down build test admin release
 
 setup:
 	$(COMPOSE) build app
@@ -19,6 +19,9 @@ down:
 
 build:
 	$(COMPOSE) run --rm node sh -c 'npm run typecheck && npm run build'
+
+test: up
+	$(COMPOSE) exec app vendor/bin/phpunit
 
 # make admin EMAIL=you@example.org NAME=you
 admin:
