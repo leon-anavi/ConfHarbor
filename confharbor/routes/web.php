@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Cfp;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->to('cfp'));
+Route::get('cfp/admin', fn () => redirect()->to('cfp/admin/events'));
 
 Route::prefix('cfp')->group(function () {
     Route::get('/', [Cfp\ProposalController::class, 'home'])->name('cfp.home');
@@ -48,5 +50,24 @@ Route::prefix('cfp')->group(function () {
         Route::post('proposals/{proposal}/slides', [Cfp\SlidesController::class, 'store']);
         Route::get('proposals/{proposal}/slides', [Cfp\SlidesController::class, 'show']);
         Route::delete('proposals/{proposal}/slides', [Cfp\SlidesController::class, 'destroy']);
+    });
+});
+
+Route::prefix('cfp/admin')->middleware(['auth', 'staff'])->group(function () {
+    Route::get('events', [Admin\EventController::class, 'index']);
+    Route::post('events', [Admin\EventController::class, 'store']);
+    Route::get('users', [Admin\SystemController::class, 'users']);
+    Route::put('users/{user}', [Admin\SystemController::class, 'updateUser']);
+    Route::post('upgrade', [Admin\SystemController::class, 'upgrade']);
+
+    Route::prefix('events/{event}')->scopeBindings()->group(function () {
+        Route::get('settings', [Admin\EventController::class, 'edit']);
+        Route::put('settings', [Admin\EventController::class, 'update']);
+        Route::delete('/', [Admin\EventController::class, 'destroy']);
+        Route::post('setup/{kind}', [Admin\EventController::class, 'storeItem']);
+        Route::put('setup/{kind}/{id}', [Admin\EventController::class, 'updateItem']);
+        Route::delete('setup/{kind}/{id}', [Admin\EventController::class, 'destroyItem']);
+        Route::post('members', [Admin\EventController::class, 'addMember']);
+        Route::delete('members/{user}', [Admin\EventController::class, 'removeMember'])->withoutScopedBindings();
     });
 });
