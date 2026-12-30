@@ -77,5 +77,11 @@ Route::prefix('cfp/admin')->middleware(['auth', 'staff'])->group(function () {
         Route::delete('setup/{kind}/{id}', [Admin\EventController::class, 'destroyItem']);
         Route::post('members', [Admin\EventController::class, 'addMember']);
         Route::delete('members/{user}', [Admin\EventController::class, 'removeMember'])->withoutScopedBindings();
+
+        Route::get('schedule', [Admin\ScheduleController::class, 'index']);
+        Route::post('slots', [Admin\ScheduleController::class, 'store']);
+        Route::put('slots/{slot}', [Admin\ScheduleController::class, 'update']);
+        Route::delete('slots/{slot}', [Admin\ScheduleController::class, 'destroy']);
+        Route::post('publish', [Admin\ScheduleController::class, 'publish']);
     });
 });
