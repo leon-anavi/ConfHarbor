@@ -1,0 +1,65 @@
+# AI-Generated: Uses OpenCode (Claude)
+# Development and testing environment only; production is plain shared hosting.
+name: confharbor
+
+services:
+  app:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    image: confharbor-dev
+    user: "${UID:-1000}:${GID:-1000}"
+    ports: ["127.0.0.1:${APP_PORT:-8080}:80"]
+    volumes:
+      - ./confharbor:/srv/confharbor
+      - ./public_html:/srv/public_html
+    environment:
+      APACHE_RUN_USER: "#${UID:-1000}"
+      APACHE_RUN_GROUP: "#${GID:-1000}"
+      APP_KEY: "base64:ZGV2ZWxvcG1lbnQtb25seS1rZXktbm90LXNlY3JldCE="
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: "${APP_URL:-http://localhost:8080}"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_DATABASE: confharbor
+      DB_USERNAME: confharbor
+      DB_PASSWORD: confharbor
+      SESSION_DRIVER: database
+      SESSION_SECURE_COOKIE: "false"
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: smtp
+      MAIL_HOST: mail
+      MAIL_PORT: 1025
+      MAIL_FROM_ADDRESS: conf@example.org
+    depends_on:
+      db: { condition: service_healthy }
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: confharbor
+      MARIADB_USER: confharbor
+      MARIADB_PASSWORD: confharbor
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - db:/var/lib/mysql
+      - ./docker/db-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 30
+
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:${MAIL_UI_PORT:-8025}:8025"]
+
+  node:
+    image: node:22
+    user: "${UID:-1000}:${GID:-1000}"
+    profiles: [tools]
+    working_dir: /work
+    environment: { HOME: /tmp }
+    volumes: ["./:/work"]
+
+volumes:
+  db:
