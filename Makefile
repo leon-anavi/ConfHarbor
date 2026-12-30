@@ -2,7 +2,7 @@ export UID := $(shell id -u)
 export GID := $(shell id -g)
 COMPOSE = docker compose
 
-.PHONY: setup up down
+.PHONY: setup up down admin
 
 setup:
 	$(COMPOSE) build app
@@ -15,3 +15,7 @@ up:
 
 down:
 	$(COMPOSE) down
+
+# make admin EMAIL=you@example.org NAME=you
+admin:
+	$(COMPOSE) exec app php artisan confharbor:admin $(EMAIL) $(NAME)
