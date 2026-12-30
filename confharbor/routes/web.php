@@ -61,6 +61,14 @@ Route::prefix('cfp/admin')->middleware(['auth', 'staff'])->group(function () {
     Route::post('upgrade', [Admin\SystemController::class, 'upgrade']);
 
     Route::prefix('events/{event}')->scopeBindings()->group(function () {
+        Route::get('proposals', [Admin\ProposalController::class, 'index']);
+        Route::get('proposals/{proposal}', [Admin\ProposalController::class, 'show']);
+        Route::put('proposals/{proposal}/review', [Admin\ProposalController::class, 'review']);
+        Route::put('proposals/{proposal}/reviewers', [Admin\ProposalController::class, 'assign']);
+        Route::post('assign', [Admin\ProposalController::class, 'autoAssign']);
+        Route::post('decide', [Admin\ProposalController::class, 'decide']);
+        Route::post('notify', [Admin\ProposalController::class, 'notify']);
+
         Route::get('settings', [Admin\EventController::class, 'edit']);
         Route::put('settings', [Admin\EventController::class, 'update']);
         Route::delete('/', [Admin\EventController::class, 'destroy']);
