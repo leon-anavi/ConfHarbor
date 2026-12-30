@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  
+  <g id="lighthouse-icon">
+    
+    <path d="M 38 62 Q 35 60 35 64 L 35 86 Q 35 90 38 88 L 76 76 Q 79 75 76 74 Z" fill="#FFA600" />
+    <path d="M 162 62 Q 165 60 165 64 L 165 86 Q 165 90 162 88 L 124 76 Q 121 75 124 74 Z" fill="#FFA600" />
+
+    
+    <rect x="94" y="64" width="12" height="22" rx="1" fill="#FFA600" />
+
+    
+    <path d="M 95 45 C 95 40 105 40 105 45 L 105 47 L 122 59 Q 126 62 122 65 L 78 65 Q 74 62 78 59 L 95 47 Z" fill="#002B6B" />
+
+    
+    <rect x="83" y="64" width="6" height="22" fill="#002B6B" />
+    <rect x="111" y="64" width="6" height="22" fill="#002B6B" />
+
+    
+    <path d="M 79 86 L 121 86 Q 126 86 126 91 Q 126 96 121 96 L 119 96 L 128 142 C 118 143 108 142 98 139 C 88 136 78 133 70 133 L 81 96 L 79 96 Q 74 96 74 91 Q 74 86 79 86 Z M 94 118 L 106 118 L 106 108 C 106 102 94 102 94 108 Z" fill="#002B6B" fill-rule="evenodd" />
+
+    
+    <path d="M 105 140 C 122 132 140 129 162 141 C 148 149 128 153 105 140 Z" fill="#006EE6" />
+
+    
+    <path d="M 12 161 C 42 132 76 130 112 150 C 136 163 158 160 182 144 C 166 168 132 184 96 172 C 62 160 36 154 12 161 Z" fill="#002B6B" />
+  </g>
+
+  
+  <text x="195" y="128" textLength="435" lengthAdjust="spacingAndGlyphs" font-family="&#39;Nunito&#39;, &#39;SF Pro Rounded&#39;, &#39;Varela Round&#39;, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="-1.5">
+    <tspan fill="#002B6B">Conf</tspan><tspan fill="#006EE6">Harbor</tspan>
+  </text>
+</svg>
