@@ -1,3 +1,7 @@
 /node_modules/
 /public_html/build/
+/public_html/site-assets/
+/public_html/index.html
+/public_html/site-config.js
+/public_html/confharbor-logo.svg
 /public_html/hot

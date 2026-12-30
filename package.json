@@ -5,7 +5,10 @@
     "license": "AGPL-3.0-or-later",
     "scripts": {
         "typecheck": "vue-tsc --noEmit",
-        "build": "vite build"
+        "build": "npm run build:app && npm run build:site",
+        "build:app": "vite build",
+        "build:site": "rm -rf public_html/site-assets && vite build -c frontend/vite.config.ts",
+        "e2e": "playwright test"
     },
     "dependencies": {
         "@inertiajs/vue3": "^3.12.0",
